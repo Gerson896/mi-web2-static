@@ -1,13 +1,19 @@
 <?php
-// model/conexion.php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db = "web2";
+// Conexión a MySQL/MariaDB. Los valores por defecto son los de XAMPP;
+// se pueden cambiar con variables de entorno.
 
-$conexion = new mysqli($host, $user, $pass, $db);
-if ($conexion->connect_errno) {
-    die("Error de conexión: " . $conexion->connect_error);
+function conectar(): mysqli
+{
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+    $conexion = new mysqli(
+        getenv('DB_HOST') ?: 'localhost',
+        getenv('DB_USER') ?: 'root',
+        getenv('DB_PASS') ?: '',
+        getenv('DB_NAME') ?: 'web2',
+        (int) (getenv('DB_PORT') ?: 3306)
+    );
+    $conexion->set_charset('utf8mb4');
+
+    return $conexion;
 }
-$conexion->set_charset("utf8mb4");
-?>

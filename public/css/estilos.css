@@ -1,0 +1,39 @@
+:root {
+  --fondo: #f4f4f2; --papel: #fff; --tinta: #111; --suave: #666; --linea: #d9d9d6;
+  --peligro: #b3261e; --exito: #1b6e3c;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fondo); color: var(--tinta); }
+h1 { margin: 0; font-size: 1.5rem; }
+main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 2rem 1rem; }
+footer { padding: 1.5rem; text-align: center; color: var(--suave); font-size: .875rem; }
+
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 1.25rem; background: var(--tinta); color: #fff; }
+.marca { color: inherit; font-weight: 700; text-decoration: none; }
+.sesion { display: flex; align-items: center; gap: .75rem; }
+
+.tarjeta { background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 1.5rem; }
+.estrecha { max-width: 420px; margin: 0 auto; }
+.titulo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.campos { display: grid; gap: .5rem; margin-top: 1rem; }
+.campos button { margin-top: .75rem; }
+.buscador { display: flex; gap: .5rem; margin-bottom: 1rem; }
+label { font-weight: 600; }
+small, .vacio { color: var(--suave); }
+
+input { width: 100%; padding: .6rem .75rem; border: 1px solid #8a8a86; border-radius: 6px; font: inherit; }
+button, .boton { display: inline-block; padding: .55rem 1rem; border: 1px solid var(--tinta); border-radius: 6px; background: var(--tinta); color: #fff; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+button:hover, .boton:hover { opacity: .85; }
+.secundario { background: #fff; color: var(--tinta); }
+.peligro { background: #fff; border-color: var(--peligro); color: var(--peligro); }
+:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; }
+
+.desplazable { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .7rem .5rem; border-bottom: 1px solid var(--linea); text-align: left; }
+.acciones { display: flex; align-items: center; gap: .5rem; }
+
+.mensaje { margin: 0 auto 1rem; padding: .75rem 1rem; border-left: 4px solid; background: var(--papel); }
+.exito { color: var(--exito); }
+.error { color: var(--peligro); }
